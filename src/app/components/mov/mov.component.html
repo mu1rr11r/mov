@@ -1,0 +1,52 @@
+<section class="bg-dark text-light p-5">
+  <div class="container">
+    <!-- العنوان -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-4 text-warning animate__animated animate__fadeInDown">
+        🎬 Movies Gallery
+      </h2>
+      <p class="text-secondary animate__animated animate__fadeInUp">
+        اكتشف أحدث الأفلام مع تفاصيل وصور جذابة
+      </p>
+    </div>
+
+    <!-- شبكة الأفلام -->
+    <div class="row g-4">
+      @for (movie of movi; track $index) {
+        <div class="col-md-4 col-lg-3">
+          <div class="card h-100 shadow-lg border-0 rounded-4 movie-card overflow-hidden">
+            <!-- صورة الفيلم -->
+            <div class="img-container">
+              <img
+                [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+                class="card-img-top img-hover"
+                [alt]="movie.title"
+              />
+            </div>
+
+            <!-- تفاصيل الفيلم -->
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold text-dark text-truncate">
+                {{ movie.title }}
+              </h5>
+
+              <!-- النص صغير ومقصوص -->
+              <p class="card-text text-muted small overview-text">
+                {{ movie.overview }}
+              </p>
+
+              <!-- التقييم تحت النص -->
+              <div class="mt-auto">
+                <span
+                  class="badge bg-warning text-dark px-3 py-2 fs-6 rounded-pill shadow-sm"
+                >
+                  ⭐ {{ movie.vote_average }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
